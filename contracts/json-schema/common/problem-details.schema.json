@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.eventverse.local/common/problem-details/v1.schema.json",
+  "title": "RFC 9457 Problem Details (v1)",
+  "description": "Standardised HTTP API error response format aligned with RFC 9457 and ENGINEERING_STANDARDS.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "title", "status"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "format": "uri",
+      "description": "Stable error classification URI (e.g., urn:eventverse:error:validation-failed)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Short human-readable summary of the problem type."
+    },
+    "status": {
+      "type": "integer",
+      "minimum": 400,
+      "maximum": 599,
+      "description": "HTTP status code generated for this occurrence."
+    },
+    "detail": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Safe, actionable explanation specific to this occurrence. Must never expose stack traces, SQL, or secrets."
+    },
+    "instance": {
+      "type": "string",
+      "format": "uri-reference",
+      "description": "URI reference identifying the specific occurrence."
+    },
+    "correlation_id": {
+      "$ref": "./primitives.schema.json#/$defs/CorrelationId"
+    },
+    "errors": {
+      "type": "array",
+      "description": "Optional field-level validation issues.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message"],
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

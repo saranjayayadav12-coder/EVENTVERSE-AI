@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.eventverse.local/common/primitives/v1.schema.json",
+  "title": "EVENTVERSE AI Common Primitives (v1)",
+  "description": "Reusable scalar primitive definitions shared across OpenAPI 3.1 and AsyncAPI 3.x contracts.",
+  "$defs": {
+    "Uuid": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Standard RFC 9562 UUID identifier (UUIDv7 preferred for time-ordered identifiers)."
+    },
+    "TenantId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Immutable tenant identifier used for strict multi-tenant isolation."
+    },
+    "EventEditionId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifier of a specific event edition within a tenant."
+    },
+    "CorrelationId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "End-to-end request or workflow correlation identifier propagated across services."
+    },
+    "Traceparent": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+      "description": "W3C Trace Context traceparent header value."
+    },
+    "IsoDateTimeUtc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$",
+      "description": "RFC 3339 timestamp encoded in UTC (must end with Z)."
+    },
+    "IanaTimezone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "IANA Time Zone Database identifier (e.g., Asia/Kolkata, UTC)."
+    },
+    "ActorType": {
+      "type": "string",
+      "enum": ["user", "agent", "system"],
+      "description": "Category of actor initiating an action or domain event."
+    },
+    "Actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/ActorType"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Scoped actor identifier (user ID, agent ID, or system service name)."
+        }
+      }
+    }
+  }
+}

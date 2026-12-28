@@ -1,0 +1,161 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "EVENTVERSE AI API (Contract Foundation)",
+    "version": "1.0.0-foundation",
+    "summary": "Foundational OpenAPI 3.1 contract specification for EVENTVERSE AI.",
+    "description": "Defines baseline metadata, security schemes, error responses, pagination parameters, and validation conventions for EVENTVERSE AI HTTP APIs. No production endpoints are declared until their module requirements are approved."
+  },
+  "servers": [
+    {
+      "url": "/api/v1",
+      "description": "Relative public API v1 base path (environment host configured at deployment edge)."
+    },
+    {
+      "url": "/internal/v1",
+      "description": "Relative internal service-to-service API v1 base path (never exposed publicly)."
+    }
+  ],
+  "security": [
+    {
+      "oidcBearerAuth": []
+    }
+  ],
+  "paths": {},
+  "components": {
+    "securitySchemes": {
+      "oidcBearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "OIDC-issued JWT verified through the MOD-01 Identity Adapter. Authoritative tenant and RBAC/ABAC claims are enforced server-side."
+      }
+    },
+    "parameters": {
+      "CorrelationIdHeader": {
+        "name": "x-correlation-id",
+        "in": "header",
+        "required": false,
+        "description": "Optional client-supplied correlation UUID for end-to-end request tracing.",
+        "schema": {
+          "$ref": "../json-schema/common/primitives.schema.json#/$defs/CorrelationId"
+        }
+      },
+      "IdempotencyKeyHeader": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": false,
+        "description": "Idempotency key for safe retries on mutating endpoints (payments, registrations, dispatches, webhooks).",
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "CursorQueryParam": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque pagination cursor returned by a previous list response.",
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "LimitQueryParam": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Maximum number of items to return per page (1-100).",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 25
+        }
+      }
+    },
+    "schemas": {
+      "ProblemDetails": {
+        "$ref": "../json-schema/common/problem-details.schema.json"
+      },
+      "CursorPageMeta": {
+        "$ref": "../json-schema/common/pagination.schema.json"
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Request validation failed or malformed input.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Authentication required or token invalid/expired.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Authenticated principal lacks required tenant, event, or role permissions.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Requested resource does not exist within the caller's authorised scope.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "Request conflicts with current resource state or idempotency constraints.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Rate limit exceeded.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      },
+      "InternalServerError": {
+        "description": "Unexpected server error (details redacted; use correlation_id for diagnostics).",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      }
+    }
+  }
+}

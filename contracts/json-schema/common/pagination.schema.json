@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.eventverse.local/common/pagination/v1.schema.json",
+  "title": "Cursor Pagination Metadata (v1)",
+  "description": "Standard cursor-based pagination metadata for list endpoints.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["limit", "has_more"],
+  "properties": {
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Maximum number of items requested for this page."
+    },
+    "has_more": {
+      "type": "boolean",
+      "description": "Indicates whether additional records exist beyond this page."
+    },
+    "next_cursor": {
+      "type": ["string", "null"],
+      "description": "Opaque cursor to pass as the cursor query parameter to fetch the next page."
+    }
+  }
+}

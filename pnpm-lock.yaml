@@ -189,6 +189,8 @@ importers:
         specifier: 2.11.17
         version: 2.11.17
 
+  packages/shared-config: {}
+
 packages:
 
   '@turbo/darwin-64@2.11.17':

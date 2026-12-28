@@ -1,0 +1,38 @@
+{
+  "asyncapi": "3.0.0",
+  "defaultContentType": "application/json",
+  "info": {
+    "title": "EVENTVERSE AI Event Contracts (Contract Foundation)",
+    "version": "1.0.0-foundation",
+    "description": "Foundational AsyncAPI 3.0.0 specification aligned with NATS JetStream (ADR-005). Defines shared event envelope conventions and governance rules. No operational servers, channels, or bindings are declared until messaging infrastructure is provisioned."
+  },
+  "servers": {},
+  "channels": {},
+  "operations": {},
+  "components": {
+    "schemas": {
+      "EventEnvelope": {
+        "$ref": "../json-schema/common/event-envelope.schema.json"
+      }
+    },
+    "messageTraits": {
+      "EventverseStandardHeaders": {
+        "headers": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "x-correlation-id": {
+              "$ref": "../json-schema/common/primitives.schema.json#/$defs/CorrelationId"
+            },
+            "traceparent": {
+              "$ref": "../json-schema/common/primitives.schema.json#/$defs/Traceparent"
+            },
+            "x-tenant-id": {
+              "$ref": "../json-schema/common/primitives.schema.json#/$defs/TenantId"
+            }
+          }
+        }
+      }
+    }
+  }
+}

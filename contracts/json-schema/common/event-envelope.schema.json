@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.eventverse.local/common/event-envelope/v1.schema.json",
+  "title": "EVENTVERSE AI Domain Event Envelope (v1)",
+  "description": "Standard envelope required for all asynchronous domain events published over NATS JetStream.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "tenant_id",
+    "correlation_id",
+    "actor",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "$ref": "./primitives.schema.json#/$defs/Uuid",
+      "description": "Unique event identifier used for consumer idempotency and deduplication."
+    },
+    "event_type": {
+      "type": "string",
+      "pattern": "^eventverse\\.[a-z0-9-]+\\.[a-z0-9-]+\\.[a-z0-9-]+\\.v[1-9][0-9]*$",
+      "description": "Canonical subject/type string: eventverse.<domain>.<entity>.<action>.v<major>."
+    },
+    "occurred_at": {
+      "$ref": "./primitives.schema.json#/$defs/IsoDateTimeUtc"
+    },
+    "tenant_id": {
+      "$ref": "./primitives.schema.json#/$defs/TenantId"
+    },
+    "event_edition_id": {
+      "oneOf": [
+        { "$ref": "./primitives.schema.json#/$defs/EventEditionId" },
+        { "type": "null" }
+      ],
+      "description": "Optional event edition scope when the event pertains to a specific event."
+    },
+    "correlation_id": {
+      "$ref": "./primitives.schema.json#/$defs/CorrelationId"
+    },
+    "traceparent": {
+      "$ref": "./primitives.schema.json#/$defs/Traceparent"
+    },
+    "actor": {
+      "$ref": "./primitives.schema.json#/$defs/Actor"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-specific domain payload governed by its dedicated versioned JSON Schema."
+    }
+  }
+}
