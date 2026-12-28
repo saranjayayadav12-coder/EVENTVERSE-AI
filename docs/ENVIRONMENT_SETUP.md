@@ -31,7 +31,7 @@ This document records the **actual verified toolchain status** on the developmen
 - [package.json](file:///c:/EVENTVERSE-AI/package.json) — Root private workspace manifest pinning `pnpm@12.31.0`, `turbo: 2.11.17`, and root task scripts.
 - [pnpm-workspace.yaml](file:///c:/EVENTVERSE-AI/pnpm-workspace.yaml) — Declares JS/TS workspaces (`apps/*`, `services/core-ts`, `packages/*`).
 - [turbo.json](file:///c:/EVENTVERSE-AI/turbo.json) — Turborepo v2 `tasks` pipeline config.
-- [services/compute-py/pyproject.toml](file:///c:/EVENTVERSE-AI/services/compute-py/pyproject.toml) — Minimal Python 3.12+ config (`dependencies = []`, `ruff`, `mypy --strict`, `pytest`).
+- [services/compute-py/pyproject.toml](file:///c:/EVENTVERSE-AI/services/compute-py/pyproject.toml) — Python 3.12+ `src/` package (`eventverse-compute-py`) with minimal runtime deps (`fastapi`, `uvicorn`, `pydantic`, `pydantic-settings`) and dev tools (`ruff`, `mypy --strict`, `pytest`), locked in `services/compute-py/uv.lock` and verified in isolated `.venv` (no ML/LLM/OR-Tools libraries installed).
 
 ---
 
