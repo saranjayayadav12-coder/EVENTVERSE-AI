@@ -1,4 +1,4 @@
-/* EVENTVERSE AI Design System Tokens — Light & Dark Theme Foundations */
+/* EVENTVERSE AI Design System Tokens — Light & Dark Theme Foundations (DS-01) */
 :root {
   /* Typography */
   --ev-font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -10,6 +10,33 @@
   --ev-text-lg: 1.125rem;
   --ev-text-xl: 1.375rem;
   --ev-text-2xl: 1.75rem;
+  --ev-text-3xl: 2.125rem;
+
+  --ev-font-regular: 400;
+  --ev-font-medium: 500;
+  --ev-font-semibold: 600;
+  --ev-font-bold: 700;
+
+  --ev-leading-tight: 1.25;
+  --ev-leading-normal: 1.5;
+  --ev-leading-relaxed: 1.65;
+
+  --ev-tracking-tight: -0.02em;
+  --ev-tracking-normal: 0;
+  --ev-tracking-wide: 0.02em;
+
+  /* Neutral scale */
+  --ev-neutral-50: #f5f7fa;
+  --ev-neutral-100: #eef2f6;
+  --ev-neutral-200: #d5dde7;
+  --ev-neutral-300: #b8c5d6;
+  --ev-neutral-400: #9fb0c4;
+  --ev-neutral-500: #64748b;
+  --ev-neutral-600: #475569;
+  --ev-neutral-700: #2a3752;
+  --ev-neutral-800: #19233a;
+  --ev-neutral-900: #11192c;
+  --ev-neutral-950: #0b1120;
 
   /* Spacing scale (4px base) */
   --ev-space-1: 0.25rem;
@@ -28,23 +55,53 @@
   --ev-radius-lg: 0.75rem;
   --ev-radius-full: 9999px;
 
+  /* Touch targets (WCAG 2.2 AA 2.5.8 + mobile field/participant ergonomics) */
+  --ev-target-min: 1.5rem;
+  --ev-target-touch: 2.75rem;
+  --ev-target-emergency: 3rem;
+
   /* Layout */
   --ev-container-max: 72rem;
+  --ev-container-wide: 90rem;
   --ev-header-height: 4rem;
+  --ev-sidebar-width: 16rem;
+  --ev-rail-width: 4.5rem;
+  --ev-bottom-nav-height: 4rem;
+
+  /* Z-index scale */
+  --ev-z-base: 0;
+  --ev-z-sticky: 20;
+  --ev-z-dropdown: 40;
+  --ev-z-overlay: 60;
+  --ev-z-modal: 80;
+  --ev-z-toast: 100;
+  --ev-z-emergency: 120;
+
+  /* Motion & transitions (suppressed under prefers-reduced-motion) */
+  --ev-duration-fast: 120ms;
+  --ev-duration-normal: 200ms;
+  --ev-ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
   /* Light theme (default) — WCAG AA verified contrast */
   color-scheme: light;
-  --ev-bg: #f5f7fa;
+  --ev-bg: var(--ev-neutral-50);
   --ev-surface: #ffffff;
-  --ev-surface-subtle: #eef2f6;
-  --ev-border: #d5dde7;
-  --ev-border-strong: #9fb0c4;
+  --ev-surface-subtle: var(--ev-neutral-100);
+  --ev-surface-raised: #ffffff;
+  --ev-border: var(--ev-neutral-200);
+  --ev-border-strong: var(--ev-neutral-400);
   --ev-text: #0f172a;
-  --ev-text-muted: #475569;
+  --ev-text-muted: var(--ev-neutral-600);
   --ev-accent: #254edb;
   --ev-accent-hover: #1d3fb3;
   --ev-accent-contrast: #ffffff;
   --ev-focus-ring: #254edb;
+  --ev-scrim: rgba(15, 23, 42, 0.5);
+
+  /* Semantic status tokens */
+  --ev-neutral-bg: #eef2f6;
+  --ev-neutral-fg: #334155;
+  --ev-neutral-border: #cbd5e1;
 
   --ev-info-bg: #e8eefc;
   --ev-info-fg: #1d3fb3;
@@ -62,16 +119,37 @@
   --ev-danger-fg: #991b1b;
   --ev-danger-border: #f5b5b5;
 
+  /* Unknown / stale sensor state (never visually confused with OK/0) */
+  --ev-stale-bg: #f1f5f9;
+  --ev-stale-fg: #475569;
+  --ev-stale-border: #94a3b8;
+
+  /* AI provenance token ([AI Proposal] vs deterministic [System Verified]) */
+  --ev-ai-bg: #eef2ff;
+  --ev-ai-fg: #3730a3;
+  --ev-ai-border: #a5b4fc;
+
+  /* CVD-safe categorical data-visualisation palette (light) */
+  --ev-chart-1: #254edb;
+  --ev-chart-2: #0e7490;
+  --ev-chart-3: #b45309;
+  --ev-chart-4: #15803d;
+  --ev-chart-5: #7c3aed;
+  --ev-chart-6: #be123c;
+
+  /* Elevation */
   --ev-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
   --ev-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --ev-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ev-bg: #0b1120;
-  --ev-surface: #11192c;
-  --ev-surface-subtle: #19233a;
-  --ev-border: #2a3752;
+  --ev-bg: var(--ev-neutral-950);
+  --ev-surface: var(--ev-neutral-900);
+  --ev-surface-subtle: var(--ev-neutral-800);
+  --ev-surface-raised: #162038;
+  --ev-border: var(--ev-neutral-700);
   --ev-border-strong: #475a7d;
   --ev-text: #f1f5f9;
   --ev-text-muted: #a6b4cb;
@@ -79,6 +157,12 @@
   --ev-accent-hover: #8ca5ff;
   --ev-accent-contrast: #0b1120;
   --ev-focus-ring: #8ca5ff;
+  --ev-scrim: rgba(2, 6, 23, 0.72);
+
+  /* Semantic status tokens (dark) */
+  --ev-neutral-bg: #1e293b;
+  --ev-neutral-fg: #cbd5e1;
+  --ev-neutral-border: #334155;
 
   --ev-info-bg: #18274c;
   --ev-info-fg: #b8ceff;
@@ -96,6 +180,26 @@
   --ev-danger-fg: #fca5a5;
   --ev-danger-border: #7a262a;
 
+  /* Unknown / stale sensor state (dark) */
+  --ev-stale-bg: #1e293b;
+  --ev-stale-fg: #cbd5e1;
+  --ev-stale-border: #64748b;
+
+  /* AI provenance token (dark) */
+  --ev-ai-bg: #1e1b4b;
+  --ev-ai-fg: #c7d2fe;
+  --ev-ai-border: #6366f1;
+
+  /* CVD-safe categorical data-visualisation palette (dark) */
+  --ev-chart-1: #6b8bff;
+  --ev-chart-2: #22d3ee;
+  --ev-chart-3: #fbbf24;
+  --ev-chart-4: #4ade80;
+  --ev-chart-5: #a78bfa;
+  --ev-chart-6: #fb7185;
+
+  /* Elevation */
   --ev-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --ev-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --ev-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
 }

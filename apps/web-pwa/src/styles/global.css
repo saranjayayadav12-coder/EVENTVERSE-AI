@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+html {
+  /* WCAG 2.2 AA 2.4.11: prevent sticky header from obscuring focused elements */
+  scroll-padding-top: calc(var(--ev-header-height) + var(--ev-space-4));
+}
+
 html,
 body {
   margin: 0;
@@ -12,7 +17,7 @@ body {
   color: var(--ev-text);
   font-family: var(--ev-font-sans);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: var(--ev-leading-normal);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -28,32 +33,32 @@ a {
 
 .ev-skip-link {
   position: absolute;
-  left: -9999px;
-  top: var(--ev-space-2);
+  inset-inline-start: -9999px;
+  inset-block-start: var(--ev-space-2);
   padding: var(--ev-space-2) var(--ev-space-4);
   background: var(--ev-accent);
   color: var(--ev-accent-contrast);
   border-radius: var(--ev-radius-sm);
-  z-index: 100;
-  font-weight: 600;
+  z-index: var(--ev-z-emergency);
+  font-weight: var(--ev-font-semibold);
 }
 
 .ev-skip-link:focus {
-  left: var(--ev-space-4);
+  inset-inline-start: var(--ev-space-4);
 }
 
 .ev-header {
   background: var(--ev-surface);
   border-bottom: 1px solid var(--ev-border);
   position: sticky;
-  top: 0;
-  z-index: 20;
+  inset-block-start: 0;
+  z-index: var(--ev-z-sticky);
 }
 
 .ev-header-inner {
   max-width: var(--ev-container-max);
   min-height: var(--ev-header-height);
-  margin: 0 auto;
+  margin-inline: auto;
   padding: var(--ev-space-3) var(--ev-space-4);
   display: flex;
   flex-wrap: wrap;
@@ -68,7 +73,7 @@ a {
   gap: var(--ev-space-2);
   text-decoration: none;
   color: var(--ev-text);
-  font-weight: 700;
+  font-weight: var(--ev-font-bold);
   letter-spacing: -0.01em;
 }
 
@@ -85,7 +90,8 @@ a {
   padding: var(--ev-space-2) var(--ev-space-3);
   border-radius: var(--ev-radius-md);
   font-size: var(--ev-text-sm);
-  font-weight: 500;
+  font-weight: var(--ev-font-medium);
+  transition: background-color var(--ev-duration-fast) var(--ev-ease-standard);
 }
 
 .ev-nav a:hover {
@@ -100,15 +106,15 @@ a {
 
 .ev-main {
   max-width: var(--ev-container-max);
-  margin: 0 auto;
+  margin-inline: auto;
   padding: var(--ev-space-8) var(--ev-space-4);
 }
 
 .ev-page-title {
   margin: 0 0 var(--ev-space-2);
   font-size: var(--ev-text-2xl);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  line-height: var(--ev-leading-tight);
+  letter-spacing: var(--ev-tracking-tight);
 }
 
 .ev-page-subtitle {
@@ -123,9 +129,27 @@ a {
   gap: var(--ev-space-4);
 }
 
+/* Responsive breakpoint convention:
+   Tablet: 48rem (768px) | Laptop: 64rem (1024px) | Desktop: 80rem (1280px) | Wide: 96rem (1536px) */
 @media (min-width: 48rem) {
+  .ev-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .ev-grid-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .ev-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 96rem) {
+  .ev-main-wide {
+    max-width: var(--ev-container-wide);
   }
 }
 
@@ -160,11 +184,12 @@ a {
   border-radius: var(--ev-radius-md);
   font-family: inherit;
   font-size: var(--ev-text-sm);
-  font-weight: 600;
+  font-weight: var(--ev-font-semibold);
   padding: var(--ev-space-2) var(--ev-space-4);
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
+  transition: background-color var(--ev-duration-fast) var(--ev-ease-standard);
 }
 
 .ev-btn:disabled {
@@ -209,7 +234,7 @@ a {
   border: 1px solid transparent;
   padding: 0.125rem var(--ev-space-2);
   font-size: var(--ev-text-xs);
-  font-weight: 600;
+  font-weight: var(--ev-font-semibold);
   line-height: 1.4;
   width: fit-content;
 }
@@ -246,7 +271,7 @@ a {
 
 .ev-label {
   font-size: var(--ev-text-sm);
-  font-weight: 600;
+  font-weight: var(--ev-font-semibold);
   color: var(--ev-text);
 }
 
@@ -273,13 +298,26 @@ a {
 .ev-field-error {
   font-size: var(--ev-text-xs);
   color: var(--ev-danger-fg);
-  font-weight: 500;
+  font-weight: var(--ev-font-medium);
 }
 
 .ev-meta-code {
   font-family: var(--ev-font-mono);
   font-size: var(--ev-text-xs);
   color: var(--ev-text-muted);
+}
+
+.ev-tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 47.99rem) {
+  .ev-btn,
+  .ev-nav a {
+    min-height: var(--ev-target-touch);
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
