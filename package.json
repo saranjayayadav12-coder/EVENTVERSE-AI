@@ -1,0 +1,28 @@
+{
+  "name": "eventverse-ai",
+  "version": "0.0.0",
+  "private": true,
+  "description": "EVENTVERSE AI — Intelligent Event Operating System monorepo root",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=12.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format:check": "turbo run format:check",
+    "contracts:lint": "turbo run contracts:lint",
+    "contracts:check": "turbo run contracts:check",
+    "py:lint": "uv run --directory services/compute-py ruff check .",
+    "py:format:check": "uv run --directory services/compute-py ruff format --check .",
+    "py:typecheck": "uv run --directory services/compute-py mypy .",
+    "py:test": "uv run --directory services/compute-py pytest"
+  },
+  "devDependencies": {
+    "turbo": "2.11.17"
+  }
+}
