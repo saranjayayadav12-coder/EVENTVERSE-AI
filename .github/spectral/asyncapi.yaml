@@ -1,0 +1,7 @@
+extends:
+  - spectral:asyncapi
+
+rules:
+  asyncapi-unused-component: off
+  asyncapi-info-contact: off
+  asyncapi-info-license: off

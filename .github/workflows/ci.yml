@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typescript:
+    name: TypeScript (Build, Lint, Test & Prod Audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.31.0
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Build all workspaces (Turborepo)
+        run: pnpm exec turbo run build
+
+      - name: Type-check all workspaces
+        run: pnpm exec turbo run typecheck
+
+      - name: Lint all workspaces
+        run: pnpm exec turbo run lint
+
+      - name: Format check all workspaces
+        run: pnpm exec turbo run format:check
+
+      - name: Run unit and integration tests
+        run: pnpm exec turbo run test
+
+      - name: Audit production dependencies
+        run: pnpm audit --prod
+
+  python:
+    name: Python (Ruff, mypy, pytest & pip-audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: '3.12'
+          enable-cache: true
+          cache-dependency-glob: 'services/compute-py/uv.lock'
+
+      - name: Sync locked environment
+        run: uv sync --locked --directory services/compute-py
+
+      - name: Ruff lint check
+        run: uv run --directory services/compute-py ruff check .
+
+      - name: Ruff format check
+        run: uv run --directory services/compute-py ruff format --check .
+
+      - name: Strict mypy type check
+        run: uv run --directory services/compute-py mypy .
+
+      - name: Run pytest
+        run: uv run --directory services/compute-py pytest
+
+      - name: Export locked requirements and run pip-audit
+        run: |
+          uv export --directory services/compute-py --frozen --no-emit-project --format requirements-txt -o "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit -r "$RUNNER_TEMP/requirements.txt"
+
+  contracts:
+    name: API & Event Contracts (JSON, Refs, Spectral, Draft 2020-12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Validate JSON syntax, required headers, and relative $ref targets
+        run: node infrastructure/scripts/validate-contracts.mjs
+
+      - name: Lint OpenAPI 3.1 contract with Spectral
+        run: npx --yes @stoplight/spectral-cli@6.17.1 lint --ruleset .github/spectral/openapi.yaml --fail-severity warn contracts/openapi/openapi.json
+
+      - name: Lint AsyncAPI 3.0 contract with Spectral
+        run: npx --yes @stoplight/spectral-cli@6.17.1 lint --ruleset .github/spectral/asyncapi.yaml --fail-severity warn contracts/asyncapi/asyncapi.json
+
+      - name: Validate JSON Schema Draft 2020-12 files with ajv-cli
+        run: |
+          npx --yes ajv-cli@5.0.0 compile --spec=draft2020 -c ajv-formats \
+            -r contracts/json-schema/common/primitives.schema.json \
+            -s contracts/json-schema/common/primitives.schema.json \
+            -s contracts/json-schema/common/problem-details.schema.json \
+            -s contracts/json-schema/common/pagination.schema.json \
+            -s contracts/json-schema/common/event-envelope.schema.json
+
+  security:
+    name: Secret Scanning (Gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITLEAKS_ENABLE_SUMMARY: 'true'
