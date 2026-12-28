@@ -2,3 +2,6 @@ packages:
   - "apps/*"
   - "services/core-ts"
   - "packages/*"
+
+allowBuilds:
+  esbuild: true
