@@ -18,8 +18,8 @@ This document records the **actual verified toolchain status** on the developmen
 | **Corepack** | Bundled with Node | Installed & Verified | `0.36.0` | Installed & Verified |
 | **Python** | Python `>=3.12` | Installed & Verified | `3.12.10` (`python` / `py -V:3.12`) | Installed & Verified |
 | **`uv`** | Latest stable | Installed & Verified | `0.13.12` (`...\Python312\Scripts\uv.exe`) | Installed & Verified |
-| **pnpm** | `12.31.0` (pinned in `package.json`) | **Not enabled yet** | Not found on `PATH` | Requires Enablement |
-| **Turborepo** | `2.11.17` (declared in `package.json`) | **Configured, not installed** | Pending `pnpm` enablement + `pnpm install` | Proposed / Pending Install |
+| **pnpm** | `12.31.0` (pinned in `package.json`) | Installed & Verified | `12.31.0` (activated via Corepack) | Installed & Verified |
+| **Turborepo** | `2.11.17` (declared in `package.json`) | Installed & Verified | `2.11.17` (`@turbo/windows-64@2.11.17`, locked in `pnpm-lock.yaml`) | Installed & Verified |
 | **Docker & Compose** | Docker Engine / Desktop | **Not installed** | Not found on `PATH` | Still Requiring Installation |
 
 ---
@@ -40,19 +40,8 @@ This document records the **actual verified toolchain status** on the developmen
 > [!IMPORTANT]
 > No system-level software or global tools were installed automatically.
 
-1. **Enable `pnpm` via Corepack** (already bundled with Node.js `v24.21.0`):
-   ```powershell
-   corepack enable
-   corepack prepare pnpm@12.31.0 --activate
-   pnpm --version
-   ```
-   *(If Windows blocks global shims without elevation, run in an Administrator PowerShell or install via `npm install -g pnpm@12.31.0`.)*
-2. **Install `turbo` lockfile** (after enabling `pnpm` and approving dependency installation):
-   ```powershell
-   pnpm install
-   pnpm exec turbo --version
-   ```
-3. **Install Docker Desktop for Windows (WSL 2 backend):** Required before standing up local backing services (`PostgreSQL 16 + PostGIS + pgvector`, `Redis`, `NATS JetStream`) and running **Testcontainers** integration tests.
+1. **Install Docker Desktop for Windows (WSL 2 backend):** Required before standing up local backing services (`PostgreSQL 16 + PostGIS + pgvector`, `Redis`, `NATS JetStream`) and running **Testcontainers** integration tests.
+2. *(Optional note)* `pnpm` (`12.31.0`) and `turbo` (`2.11.17`) are now installed and verified; `pnpm-lock.yaml` is generated. Child JS/TS workspace packages (`apps/web-pwa`, `services/core-ts`, `packages/shared-config`) do not contain `package.json` manifests yet.
 
 ---
 
