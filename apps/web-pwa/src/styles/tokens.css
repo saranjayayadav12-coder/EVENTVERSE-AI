@@ -1,0 +1,101 @@
+/* EVENTVERSE AI Design System Tokens — Light & Dark Theme Foundations */
+:root {
+  /* Typography */
+  --ev-font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --ev-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ev-text-xs: 0.75rem;
+  --ev-text-sm: 0.875rem;
+  --ev-text-base: 1rem;
+  --ev-text-lg: 1.125rem;
+  --ev-text-xl: 1.375rem;
+  --ev-text-2xl: 1.75rem;
+
+  /* Spacing scale (4px base) */
+  --ev-space-1: 0.25rem;
+  --ev-space-2: 0.5rem;
+  --ev-space-3: 0.75rem;
+  --ev-space-4: 1rem;
+  --ev-space-5: 1.25rem;
+  --ev-space-6: 1.5rem;
+  --ev-space-8: 2rem;
+  --ev-space-10: 2.5rem;
+  --ev-space-12: 3rem;
+
+  /* Border radius */
+  --ev-radius-sm: 0.25rem;
+  --ev-radius-md: 0.5rem;
+  --ev-radius-lg: 0.75rem;
+  --ev-radius-full: 9999px;
+
+  /* Layout */
+  --ev-container-max: 72rem;
+  --ev-header-height: 4rem;
+
+  /* Light theme (default) — WCAG AA verified contrast */
+  color-scheme: light;
+  --ev-bg: #f5f7fa;
+  --ev-surface: #ffffff;
+  --ev-surface-subtle: #eef2f6;
+  --ev-border: #d5dde7;
+  --ev-border-strong: #9fb0c4;
+  --ev-text: #0f172a;
+  --ev-text-muted: #475569;
+  --ev-accent: #254edb;
+  --ev-accent-hover: #1d3fb3;
+  --ev-accent-contrast: #ffffff;
+  --ev-focus-ring: #254edb;
+
+  --ev-info-bg: #e8eefc;
+  --ev-info-fg: #1d3fb3;
+  --ev-info-border: #b8c9f5;
+
+  --ev-success-bg: #e7f6ee;
+  --ev-success-fg: #11643c;
+  --ev-success-border: #a7dec0;
+
+  --ev-warning-bg: #fef4e6;
+  --ev-warning-fg: #8a4b00;
+  --ev-warning-border: #f5cf96;
+
+  --ev-danger-bg: #fdecec;
+  --ev-danger-fg: #991b1b;
+  --ev-danger-border: #f5b5b5;
+
+  --ev-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ev-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ev-bg: #0b1120;
+  --ev-surface: #11192c;
+  --ev-surface-subtle: #19233a;
+  --ev-border: #2a3752;
+  --ev-border-strong: #475a7d;
+  --ev-text: #f1f5f9;
+  --ev-text-muted: #a6b4cb;
+  --ev-accent: #6b8bff;
+  --ev-accent-hover: #8ca5ff;
+  --ev-accent-contrast: #0b1120;
+  --ev-focus-ring: #8ca5ff;
+
+  --ev-info-bg: #18274c;
+  --ev-info-fg: #b8ceff;
+  --ev-info-border: #2d4785;
+
+  --ev-success-bg: #103224;
+  --ev-success-fg: #8ee5b6;
+  --ev-success-border: #1e5e43;
+
+  --ev-warning-bg: #3b2609;
+  --ev-warning-fg: #fcd28d;
+  --ev-warning-border: #724912;
+
+  --ev-danger-bg: #3b1416;
+  --ev-danger-fg: #fca5a5;
+  --ev-danger-border: #7a262a;
+
+  --ev-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --ev-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+}

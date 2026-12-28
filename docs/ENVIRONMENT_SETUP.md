@@ -33,6 +33,7 @@ This document records the **actual verified toolchain status** on the developmen
 - [turbo.json](file:///c:/EVENTVERSE-AI/turbo.json) — Turborepo v2 `tasks` pipeline config.
 - [services/compute-py/pyproject.toml](file:///c:/EVENTVERSE-AI/services/compute-py/pyproject.toml) — Python 3.12+ `src/` package (`eventverse-compute-py`) with minimal runtime deps (`fastapi`, `uvicorn`, `pydantic`, `pydantic-settings`) and dev tools (`ruff`, `mypy --strict`, `pytest`), locked in `services/compute-py/uv.lock` and verified in isolated `.venv` (no ML/LLM/OR-Tools libraries installed).
 - [services/core-ts/package.json](file:///c:/EVENTVERSE-AI/services/core-ts/package.json) — TypeScript Core Platform foundation (`@eventverse/core-ts`, Fastify `5.12.10`, Zod `4.6.7`, ESLint `10.17.0`, Prettier `3.10.3`, Vitest `5.1.2`, TypeScript `5.9.3`), extending `@eventverse/shared-config/tsconfig/node` with `/health/live` and `/health/ready` only (no DB/Redis/NATS/auth/business modules yet).
+- [apps/web-pwa/package.json](file:///c:/EVENTVERSE-AI/apps/web-pwa/package.json) — React `19.3.1` + Vite `8.4.6` + React Router `7.18.8` + `vite-plugin-pwa@2.0.0` frontend foundation (`@eventverse/web-pwa`), extending `@eventverse/shared-config/tsconfig/web` with CSS design tokens, light/dark themes, route shells (`/`, `/organiser`, `/participant`, `/admin`), and RFC 9457 API client (no auth/business UI/API caching yet).
 
 ---
 
