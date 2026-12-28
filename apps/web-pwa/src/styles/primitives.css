@@ -1,0 +1,270 @@
+/* DS-02 Core UI Primitives — Token-driven styles */
+
+/* Button variants & sizes */
+.ev-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ev-btn-sm {
+  padding: var(--ev-space-1) var(--ev-space-3);
+  font-size: var(--ev-text-xs);
+  min-height: 2rem;
+}
+
+.ev-btn-md {
+  padding: var(--ev-space-2) var(--ev-space-4);
+  font-size: var(--ev-text-sm);
+  min-height: 2.5rem;
+}
+
+.ev-btn-lg {
+  padding: var(--ev-space-3) var(--ev-space-5);
+  font-size: var(--ev-text-base);
+  min-height: var(--ev-target-emergency);
+}
+
+.ev-btn-full {
+  width: 100%;
+}
+
+.ev-btn-outline {
+  background: transparent;
+  color: var(--ev-accent);
+  border-color: var(--ev-accent);
+}
+
+.ev-btn-outline:hover:not(:disabled) {
+  background: var(--ev-info-bg);
+}
+
+.ev-btn-destructive {
+  background: var(--ev-danger-fg);
+  color: var(--ev-accent-contrast);
+  border-color: var(--ev-danger-fg);
+}
+
+.ev-btn-destructive:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.ev-btn-loading {
+  cursor: wait;
+}
+
+.ev-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+@keyframes ev-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ev-btn-spinner {
+  width: 0.95em;
+  height: 0.95em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--ev-radius-full);
+  animation: ev-spin 0.7s linear infinite;
+}
+
+/* Additional Badge tones */
+.ev-badge-neutral {
+  background: var(--ev-neutral-bg);
+  color: var(--ev-neutral-fg);
+  border-color: var(--ev-neutral-border);
+}
+
+.ev-badge-primary {
+  background: var(--ev-accent);
+  color: var(--ev-accent-contrast);
+  border-color: var(--ev-accent);
+}
+
+.ev-badge-stale {
+  background: var(--ev-stale-bg);
+  color: var(--ev-stale-fg);
+  border-color: var(--ev-stale-border);
+  border-style: dashed;
+}
+
+.ev-badge-ai {
+  background: var(--ev-ai-bg);
+  color: var(--ev-ai-fg);
+  border-color: var(--ev-ai-border);
+}
+
+/* Input, Textarea & Select enhancements */
+.ev-field-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ev-space-2);
+}
+
+.ev-field-count {
+  font-size: var(--ev-text-xs);
+  color: var(--ev-text-muted);
+}
+
+.ev-required {
+  color: var(--ev-danger-fg);
+  font-weight: var(--ev-font-bold);
+}
+
+.ev-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ev-input-icon {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ev-text-muted);
+  pointer-events: none;
+}
+
+.ev-input-icon-start {
+  inset-inline-start: var(--ev-space-3);
+}
+
+.ev-input-icon-end {
+  inset-inline-end: var(--ev-space-3);
+}
+
+.ev-has-leading {
+  padding-inline-start: var(--ev-space-8);
+}
+
+.ev-has-trailing {
+  padding-inline-end: var(--ev-space-8);
+}
+
+.ev-input:disabled {
+  background: var(--ev-surface-subtle);
+  color: var(--ev-text-muted);
+  cursor: not-allowed;
+}
+
+.ev-input:read-only {
+  background: var(--ev-surface-subtle);
+}
+
+.ev-textarea {
+  line-height: var(--ev-leading-relaxed);
+}
+
+.ev-resize-none {
+  resize: none;
+}
+
+.ev-resize-vertical {
+  resize: vertical;
+}
+
+.ev-resize-horizontal {
+  resize: horizontal;
+}
+
+.ev-resize-both {
+  resize: both;
+}
+
+.ev-select {
+  cursor: pointer;
+}
+
+.ev-select:disabled {
+  cursor: not-allowed;
+}
+
+/* Checkbox & Switch */
+.ev-choice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ev-space-3);
+}
+
+.ev-choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.ev-choice-label {
+  font-size: var(--ev-text-sm);
+  font-weight: var(--ev-font-medium);
+  color: var(--ev-text);
+  cursor: pointer;
+}
+
+.ev-checkbox {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-block-start: 0.125rem;
+  accent-color: var(--ev-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ev-checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ev-switch {
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: var(--ev-radius-full);
+  border: 1px solid var(--ev-border-strong);
+  background: var(--ev-surface-subtle);
+  cursor: pointer;
+  transition: background-color var(--ev-duration-fast) var(--ev-ease-standard);
+}
+
+.ev-switch[aria-checked='true'] {
+  background: var(--ev-accent);
+  border-color: var(--ev-accent);
+}
+
+.ev-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ev-switch-thumb {
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-start: 0.125rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: var(--ev-radius-full);
+  background: var(--ev-surface);
+  box-shadow: var(--ev-shadow-sm);
+  transition: transform var(--ev-duration-fast) var(--ev-ease-standard);
+}
+
+.ev-switch[aria-checked='true'] .ev-switch-thumb {
+  transform: translateX(1.25rem);
+  background: var(--ev-accent-contrast);
+}
+
+:dir(rtl) .ev-switch[aria-checked='true'] .ev-switch-thumb {
+  transform: translateX(-1.25rem);
+}
+
+@media (max-width: 47.99rem) {
+  .ev-checkbox {
+    width: var(--ev-target-min);
+    height: var(--ev-target-min);
+  }
+}
