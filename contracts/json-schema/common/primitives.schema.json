@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.eventverse.local/common/primitives/v1.schema.json",
+  "$id": "https://schemas.eventverse.local/common/v1/primitives.schema.json",
   "title": "EVENTVERSE AI Common Primitives (v1)",
   "description": "Reusable scalar primitive definitions shared across OpenAPI 3.1 and AsyncAPI 3.x contracts.",
   "$defs": {

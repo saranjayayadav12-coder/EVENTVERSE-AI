@@ -2,6 +2,9 @@ extends:
   - spectral:asyncapi
 
 rules:
-  asyncapi-unused-component: off
+  # Foundation baseline intentionally omits live servers/channels/tags until Phase 3 NATS setup.
   asyncapi-info-contact: off
   asyncapi-info-license: off
+  asyncapi-3-tags: off
+  asyncapi-servers: off
+  asyncapi-unused-components-schema: off

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.eventverse.local/common/problem-details/v1.schema.json",
+  "$id": "https://schemas.eventverse.local/common/v1/problem-details.schema.json",
   "title": "RFC 9457 Problem Details (v1)",
   "description": "Standardised HTTP API error response format aligned with RFC 9457 and ENGINEERING_STANDARDS.md.",
   "type": "object",

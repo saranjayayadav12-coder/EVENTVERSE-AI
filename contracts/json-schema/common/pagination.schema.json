@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.eventverse.local/common/pagination/v1.schema.json",
+  "$id": "https://schemas.eventverse.local/common/v1/pagination.schema.json",
   "title": "Cursor Pagination Metadata (v1)",
   "description": "Standard cursor-based pagination metadata for list endpoints.",
   "type": "object",

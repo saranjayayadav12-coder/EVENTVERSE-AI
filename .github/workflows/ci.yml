@@ -114,9 +114,8 @@ jobs:
 
       - name: Validate JSON Schema Draft 2020-12 files with ajv-cli
         run: |
-          npx --yes ajv-cli@5.0.0 compile --spec=draft2020 -c ajv-formats \
+          npx --yes --package=ajv-cli@5.0.0 --package=ajv-formats@3.0.1 ajv compile --spec=draft2020 -c ajv-formats \
             -r contracts/json-schema/common/primitives.schema.json \
-            -s contracts/json-schema/common/primitives.schema.json \
             -s contracts/json-schema/common/problem-details.schema.json \
             -s contracts/json-schema/common/pagination.schema.json \
             -s contracts/json-schema/common/event-envelope.schema.json

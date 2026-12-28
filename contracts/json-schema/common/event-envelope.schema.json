@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.eventverse.local/common/event-envelope/v1.schema.json",
+  "$id": "https://schemas.eventverse.local/common/v1/event-envelope.schema.json",
   "title": "EVENTVERSE AI Domain Event Envelope (v1)",
   "description": "Standard envelope required for all asynchronous domain events published over NATS JetStream.",
   "type": "object",
