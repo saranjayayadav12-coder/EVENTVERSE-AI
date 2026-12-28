@@ -1,0 +1,96 @@
+# =========================
+# Environment & Secrets
+# =========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+secrets/
+credentials*.json
+*service-account*.json
+
+# =========================
+# Node / TypeScript / PWA
+# =========================
+node_modules/
+.pnpm-store/
+.turbo/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.eslintcache
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vite/
+dev-dist/
+
+# =========================
+# Python / uv / Testing
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.python-version.local
+
+# =========================
+# Terraform / OpenTofu
+# =========================
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# =========================
+# Docker & Local Data
+# =========================
+docker-data/
+pgdata/
+nats-data/
+redis-data/
+*.local.yml
+*.local.yaml
+
+# =========================
+# Testing & Reports
+# =========================
+playwright-report/
+test-results/
+blob-report/
+*.log
+
+# =========================
+# IDEs & OS Files
+# =========================
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
